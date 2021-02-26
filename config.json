@@ -1,9 +1,9 @@
 {
     "auth": {
-        "client_id": "2a285d92069147f8a7e59cec1d0d9bb6",
+        "client_id": "d997872320da45e19f5ac39c837bceab",
         "client_secret": "REDACTED",
         "redirect_uri": "https://www.google.com/",
-        "username": "eonkid46853",
+        "username": "soundbendor",
         "scope-main": "playlist-modify-public,playlist-modify-private"
     },
     "infoconvert": {
