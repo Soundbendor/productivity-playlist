@@ -11,7 +11,7 @@ from tensorflow import keras
 from tensorflow.keras import layers
 from tensorflow.keras.models import Sequential
 
-frames_path = "./data/affsample"
+frames_path = "./data/afftrain"
 api_token = "REDACTED"
 image_dir   = pathlib.Path(frames_path)
 
