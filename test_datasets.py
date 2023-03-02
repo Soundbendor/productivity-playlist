@@ -38,12 +38,16 @@ print("\nLoading datasets.")
 datasets = testing.LOAD_DATASETS(info["cols"])
 
 # Columns for our result sheets
-resultcols = ["oq", "dq", "orig", "dest", "pearson", "stepvar", "meansqr"]
+resultcols = ["oq", "dq", "orig", "dest"]
+for pm in testing.POINT_METRICS:
+    resultcols.append(pm["func"].__name__)
+for fm in testing.FEAT_METRICS:
+    resultcols.append(fm["func"].__name__)
 
 # For each dataset and point combination:
 # TODO: change what gets iterated thru for each test.
 for dataset in datasets:
-    print("Testing {}".format(dataset.name))
+    print("\nTesting{}".format(dataset.name))
     helper.makeDir("{}/{}".format(dirname, dataset.name))
 
     # collect table of results
@@ -67,15 +71,8 @@ for dataset in datasets:
                 dataset, orig, dest, testing.DEF_LENGTHS,
                 score = testing.DEF_DISTANCES,
                 neighbors = testing.DEF_NEIGHBORS_K,
-                radius = testing.DEF_NEIGHBORS_R,
-                mode = "k",
                 verbose = 0
             )
-
-            # Evaluate playlist with each metric
-            pearson = testing.pearson(playlistDF)
-            stepvar = testing.stepvar(playlistDF)
-            meansqr = testing.meansqr(playlistDF)
 
             # Save playlist DataFrame to LaTeX.
             playlistDF.to_csv("{}/{}-{}.csv".format(curdirname, orig, dest))
@@ -85,9 +82,11 @@ for dataset in datasets:
             results["dq"].append(dq)
             results["orig"].append(orig)
             results["dest"].append(dest)
-            results["pearson"].append(pearson)
-            results["stepvar"].append(stepvar)
-            results["meansqr"].append(meansqr)
 
+            # Evaluate playlist with each metric
+            evals = testing.evaluate(playlistDF, dataset)
+            for key in evals:
+                results[key].append(evals[key])
+                
     resultDF = pd.DataFrame(results)
     resultDF.to_csv("{}/{}/results.csv".format(dirname, dataset.name))
