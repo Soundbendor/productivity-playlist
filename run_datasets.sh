@@ -1,6 +1,6 @@
 #!/bin/bash
 
-#SBATCH -J playlist      #job name
+#SBATCH -J playlist-datasets      #job name
 #SBATCH -p cascades
 #SBATCH -A cascades
 #SBATCH -c 6
