@@ -13,6 +13,7 @@
 #my commands
 source ./venv/bin/activate      #activate tensorflow environment
 #source activate tf_gpu
-python3 test_distances.py 25
+python3 test_distances.py 100
+python3 analyze_tests.py distance
 deactivate
 
