@@ -25,3 +25,5 @@ core.*
 *.code-workspace
 
 intersect/
+#credentials: copy config.example.json to config.json and fill in
+config.json
