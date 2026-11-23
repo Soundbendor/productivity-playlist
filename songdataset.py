@@ -4,7 +4,6 @@ import numpy as np
 import random
 from sklearn.neighbors import NearestNeighbors
 import helper
-import segments
 
 class SongDataset:
     def __init__(self, name, path, cols = None, feat_index = 5, arousal = 4, valence = 3, knn = False, verbose = False):
@@ -99,6 +98,7 @@ class SongDataset:
 
 class SegmentDataset(SongDataset):
     def __init__(self, name, path, cols = None, feat_index = 5, arousal = 4, valence = 3, knn = False, verbose = False):
+        import segments  # lazy: pulls in spotipy/matplotlib, which the web demo doesn't need
         super().__init__(name, path, cols, feat_index, arousal, valence, knn, verbose)
 
         headkeys = segments.fillcols("head", {}).keys()

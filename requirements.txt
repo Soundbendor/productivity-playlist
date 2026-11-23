@@ -1,7 +1,7 @@
-numpy
-pandas
-spotipy
-scikit-learn
-streamlit
-seaborn
-altair
+# Pinned for the Streamlit demo (stream.py), tested 2026-11-22 on Python 3.12.
+# Research scripts (testing.py, plot*.py, spotify.py) also need: spotipy, matplotlib, seaborn, scipy, h5py.
+altair==6.3.0
+numpy==2.5.5
+pandas==3.1.1
+scikit-learn==1.9.1
+streamlit==1.67.0
