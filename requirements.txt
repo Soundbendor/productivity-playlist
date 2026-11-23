@@ -1,7 +1,9 @@
-# Pinned for the Streamlit demo (stream.py), tested 2026-11-22 on Python 3.12.
+# Streamlit demo (stream.py). Tested 2026-11-22 with Python 3.12 and
+# altair 6.3.0, numpy 2.5.5, pandas 3.1.1, scikit-learn 1.9.1, streamlit 1.67.0.
+# Lower bounds only, so Streamlit Cloud can install what its Python version supports.
 # Research scripts (testing.py, plot*.py, spotify.py) also need: spotipy, matplotlib, seaborn, scipy, h5py.
-altair==6.3.0
-numpy==2.5.5
-pandas==3.1.1
-scikit-learn==1.9.1
-streamlit==1.67.0
+altair>=5.0
+numpy>=1.23
+pandas>=1.5
+scikit-learn>=1.1
+streamlit>=1.37

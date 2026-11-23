@@ -6,18 +6,26 @@ destination mood, then an audio-feature distance picks the candidate that sounds
 
 The original demo is kept at archive/stream_v1.py (git tag `streamlit-v1-archive`).
 """
+from __future__ import annotations
+
 import html
 import json
+import re
 import random
 
 import altair as alt
 import numpy as np
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 import algos
 import prodplay
 from songdataset import SongDataset
+
+_ST = tuple(int(x) for x in re.findall(r"\d+", st.__version__)[:2])
+STRETCH = {"width": "stretch"} if _ST >= (1, 46) else {"use_container_width": True}
+embed = getattr(st, "iframe", None) or components.iframe
 
 st.set_page_config(
     page_title="Mood-Dynamic Playlist · Soundbendor Lab",
@@ -290,9 +298,9 @@ presets = [
 ]
 pcols = st.columns(len(presets) + 1)
 for col, (label, a, b) in zip(pcols, presets):
-    col.button(f"{label}", on_click=set_journey, args=(a, b), width="stretch",
+    col.button(f"{label}", on_click=set_journey, args=(a, b), **STRETCH,
                help=f"{QUADRANTS[a][0]} → {QUADRANTS[b][0]}")
-pcols[-1].button("Surprise me", on_click=surprise, width="stretch")
+pcols[-1].button("Surprise me", on_click=surprise, **STRETCH)
 
 
 def song_card(role: str, sid: int, color: str) -> str:
@@ -314,7 +322,7 @@ with c1:
                  help="Type to search by title or artist.")
     st.markdown(song_card("Start here", ss.orig, ORANGE), unsafe_allow_html=True)
 with cmid:
-    st.button("⇄", on_click=swap, help="Swap start and end", width="stretch")
+    st.button("⇄", on_click=swap, help="Swap start and end", **STRETCH)
 with c2:
     st.selectbox("End song", valid_ids, key="dest", format_func=LABELS.get,
                  help="Type to search by title or artist.")
@@ -328,7 +336,7 @@ st.markdown('<div class="section-title"><span class="n">02</span>Set the length<
 g1, g2 = st.columns([3, 1], vertical_alignment="bottom")
 nsongs = g1.slider("Number of songs (including start and end)", 3, 15, value=7)
 same = ss.orig == ss.dest
-go = g2.button("Make my playlist", type="primary", width="stretch", disabled=same)
+go = g2.button("Make my playlist", type="primary", **STRETCH, disabled=same)
 if same:
     st.info("Start and end are the same song. Pick two different songs.")
 
@@ -479,7 +487,7 @@ st.markdown('<div class="section-title"><span class="n">03</span>Your playlist</
 if res is None:
     st.markdown('<div class="section-hint">The dashed line is the direct route in mood space. '
                 'Press <b>Make my playlist</b> to fill it in with real songs.</div>', unsafe_allow_html=True)
-    st.altair_chart(mood_map(None), width="stretch", theme=None)
+    st.altair_chart(mood_map(None), **STRETCH, theme=None)
 else:
     df = res["df"]
     if res["params"] != params:
@@ -496,13 +504,13 @@ else:
 
     left, right = st.columns([3, 2], gap="large")
     with left:
-        st.altair_chart(mood_map(df), width="stretch", theme=None)
+        st.altair_chart(mood_map(df), **STRETCH, theme=None)
     with right:
         players = st.toggle("Listen here with Spotify players", value=False,
                             help="Embeds Spotify's player for each track (30-second previews without a login).")
         if players:
             for sid in df["id-spotify"]:
-                st.iframe(f"https://open.spotify.com/embed/track/{sid}?theme=0", height=80)
+                embed(f"https://open.spotify.com/embed/track/{sid}?theme=0", height=80)
         else:
             st.markdown(track_list(df), unsafe_allow_html=True)
 
@@ -514,7 +522,7 @@ else:
         feats = st.multiselect("Features", list(AUDIO_FEATURES), default=["sp_energy", "sp_danceability", "sp_acousticness"],
                                format_func=AUDIO_FEATURES.get, label_visibility="collapsed")
         if feats:
-            st.altair_chart(feature_chart(df, feats), width="stretch", theme=None)
+            st.altair_chart(feature_chart(df, feats), **STRETCH, theme=None)
     with tab_export:
         e1, e2 = st.columns(2)
         with e1:
@@ -524,9 +532,9 @@ else:
         with e2:
             st.markdown("**Playlist data**")
             out = df[["#", "artist", "title", "valence", "arousal", "id-spotify", "id-deezer"]].round(4)
-            st.dataframe(out, hide_index=True, width="stretch")
+            st.dataframe(out, hide_index=True, **STRETCH)
             st.download_button("Download CSV", out.to_csv(index=False).encode(), "mood-dynamic-playlist.csv",
-                               "text/csv", width="stretch")
+                               "text/csv", **STRETCH)
     with tab_how:
         h1, h2, h3 = st.columns(3)
         h1.markdown("**1 · Place every song on a mood map**  \nEach song has a valence (how pleasant) "
